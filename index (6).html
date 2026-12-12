@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Train Ticket Booking System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="trainSym" viewBox="0 0 232 46">
+      <g fill="currentColor"><rect x="4" y="8" width="74" height="28" rx="5"/><rect x="82" y="8" width="74" height="28" rx="5"/><path d="M160 36V10Q160 6 165 6H205L228 22V36Z"/><rect x="2" y="36" width="226" height="3"/></g>
+      <g fill="#000"><rect x="11" y="14" width="9" height="9" rx="2"/><rect x="24" y="14" width="9" height="9" rx="2"/><rect x="37" y="14" width="9" height="9" rx="2"/><rect x="50" y="14" width="9" height="9" rx="2"/><rect x="63" y="14" width="9" height="9" rx="2"/>
+      <rect x="89" y="14" width="9" height="9" rx="2"/><rect x="102" y="14" width="9" height="9" rx="2"/><rect x="115" y="14" width="9" height="9" rx="2"/><rect x="128" y="14" width="9" height="9" rx="2"/><rect x="141" y="14" width="9" height="9" rx="2"/>
+      <rect x="169" y="12" width="14" height="10" rx="2"/><path d="M195 12H205L216 22H195Z"/></g>
+      <g fill="#000" stroke="currentColor" stroke-width="2"><circle cx="14" cy="41" r="4.5"/><circle cx="64" cy="41" r="4.5"/><circle cx="92" cy="41" r="4.5"/><circle cx="142" cy="41" r="4.5"/><circle cx="172" cy="41" r="4.5"/><circle cx="196" cy="41" r="4.5"/><circle cx="218" cy="41" r="4.5"/></g>
+    </symbol>
+  </svg>
+
+  <div class="bg" aria-hidden="true">
+    <div class="glow"></div>
+    <svg class="city" viewBox="0 0 1200 160" preserveAspectRatio="none"><path d="M0 160V110H40V90H70V120H110V70H140V100H190V60H220V105H270V85H300V125H350V95H390V50H420V100H470V80H520V120H570V90H610V65H650V110H700V85H740V125H790V75H830V100H880V55H910V105H960V85H1000V120H1050V95H1090V70H1130V110H1200V160Z"/></svg>
+    <svg class="bgTrain t2"><use href="#trainSym"/></svg>
+    <svg class="bgTrain t1"><use href="#trainSym"/></svg>
+    <div class="bgRail"></div>
+  </div>
+  <main class="app">
+    <header>
+      <div class="hero"><svg class="tr heroTrain"><use href="#trainSym"/></svg><div class="rail"></div></div>
+      <h1>Book your train.</h1>
+      <p>Search real trains, track them on the route, get a destination alarm and instant tickets with PNR.</p>
+    </header>
+
+    <nav class="tabs">
+      <button id="tabBook" class="active">Book tickets</button>
+      <button id="tabSch">Schedule</button>
+      <button id="tabMy">My bookings <span id="badge">0</span></button>
+      <button id="tabTrack">Track your train</button>
+    </nav>
+
+    <section id="bookView">
+      <form id="searchForm" class="search">
+        <label>From<div class="combo"><input id="from" autocomplete="off" placeholder="Type station, e.g. Bana" required /></div></label>
+        <button type="button" id="swap" aria-label="Swap stations">⇄</button>
+        <label>To<div class="combo"><input id="to" autocomplete="off" placeholder="Type station, e.g. Tiru" required /></div></label>
+        <label>Date<input type="date" id="date" required /></label>
+        <button class="primary" type="submit">Search trains</button>
+      </form>
+      <p id="msg" role="status"></p>
+      <div id="results"></div>
+    </section>
+
+    <section id="schView" hidden>
+      <div class="schbar">
+        <label>Station<div class="combo"><input id="schSt" autocomplete="off" placeholder="Type station, e.g. Bana" /></div></label>
+        <div class="seg"><button id="segUp" class="on">Upcoming trips</button><button id="segAll">Full timetable</button></div>
+      </div>
+      <div id="schOut"></div>
+    </section>
+
+    <section id="myView" hidden>
+      <input id="pnrSearch" type="search" placeholder="Search by PNR or passenger name" />
+      <div id="bookings"></div>
+    </section>
+
+    <section id="trackView" hidden>
+      <form id="trkForm" class="trk">
+        <input id="trkQ" placeholder="Enter PNR or train number (e.g. 17261)" required />
+        <button class="primary" type="submit">Track train</button>
+      </form>
+      <div class="chips" id="chips"></div>
+      <div id="trkOut"><p class="empty">Enter a PNR or a train number to see where the train is.</p></div>
+    </section>
+
+    <footer>Train names and numbers are real and timings follow public timetables (times marked ~ are approximate). Live position is estimated from the timetable, not GPS, and seats and fares are simulated. Always confirm on IRCTC or NTES before travelling. The alarm rings only while this page stays open.</footer>
+  </main>
+
+  <dialog id="dlg"></dialog>
+  <div id="ovl" class="overlay" hidden></div>
+  <div id="alarm" class="overlay alarm" hidden role="alertdialog"><div class="alcard"><div class="bell">🔔</div><h2 id="alTitle"></h2><p id="alMsg"></p><button class="primary" id="alStop">Stop alarm</button></div></div>
+  <script src="script.js"></script>
+</body>
+</html>
